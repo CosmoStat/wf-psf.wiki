@@ -38,3 +38,22 @@ To run `WaveDiff`, use the following command:
 
 # Configuration
 
+The input configuration files into `WaveDiff` are constructed using `YAML` (Yet Another Markup Language).  There is the option to provide a single configuration file with all the parameter settings, but this could lead to a very lengthy file.  The other option is to provide a set of configuration files for the each component of the `WaveDiff` pipeline, i.e. training, metrics evaluation, and plotting.  In our implementation, we have a directory named `config` which stores the various sets of configuration files
+
+```
+config
+├── configs.yaml
+├── logging.conf
+├── metrics_config.yaml
+├── plotting_config.yaml
+└── training_config.yaml
+```
+
+For example, the training part of the pipeline can contain all of the associated training parameters in a configuration file called `training_config.yaml`.  
+The exception is that for logging we use `ini` file syntax. There is the option to provide as an input a master file `configs.yaml` which lists the subcomponent configuration files. 
+
+```
+---
+  training_conf: config/training_config.yaml
+
+```
