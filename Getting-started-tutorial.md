@@ -36,7 +36,7 @@ To run `WaveDiff`, use the following command:
 > python wf_psf/run.py -c /path/to/config/file -r /path/to/wf-psf -o /path/to/output/dir
 ```
 
-You can test this now using the configuration file `configs.yaml` provided in the subdirectory `configs` inside the `wf-psf` repository. Launching this script will initiate training of the semi parametric DataDriven PSF model. The outputs will be stored in a directory called `wf-outputs` located by path provided with the argument `-o`. 
+You can test this now using the configuration file `configs.yaml` provided in the subdirectory `configs` inside the `wf-psf` repository. Launching this script will initiate training of the semi parametric DataDriven PSF model. The outputs will be stored in a directory called `wf-outputs` located in path specified with the argument `-o`. 
 
 Next, we describe to some detail the configuration file structures and content.
 
