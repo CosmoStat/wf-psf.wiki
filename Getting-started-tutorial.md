@@ -26,7 +26,7 @@ There are three arguments, which the user should specify when launching the pipe
 
 The first argument: `--confile CONFFILE` specifies the path to the configuration file storing the parameter options for running the pipeline.
 
-The second argument: `--repodir REPODIR` is the path to the `WaveDiff` repository.
+The second argument: `--repodir REPODIR` is the path to the `wf-psf` repository.
 
 The third argument: `--outputdir OUTPUTDIR` is used to set the path to the output directory, which stores the `WaveDiff` results.
 
@@ -35,6 +35,11 @@ To run `WaveDiff`, use the following command:
 ```
 > python wf_psf/run.py -c /path/to/config/file -r /path/to/wf-psf -o /path/to/output/dir
 ```
+
+You can test this now using the configuration file `configs.yaml` provided in the subdirectory `configs` inside the `wf-psf` repository. Launching this script will initiate training of the semi parametric DataDriven PSF model. The outputs will be stored in a directory called `wf-outputs` located by path provided with the argument `-o`. 
+
+Next, we describe to some detail the configuration file structures and content.
+
 
 # Configuration
 
