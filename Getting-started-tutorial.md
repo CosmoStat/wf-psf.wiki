@@ -4,7 +4,7 @@ This tutorial serves as a walk-through guide of how to set up runs of `WaveDiff`
 
 # Basic Execution
 
-The `WaveDiff` pipeline is launched and managed by `wf_psf/run.py` script.
+The `WaveDiff` pipeline is launched and managed by the `wf_psf/run.py` script.
 
 A list of command-line arguments can be displayed using the `--help` option:
 
@@ -43,7 +43,7 @@ Next, we describe to some detail the configuration file structures and content.
 
 # Configuration
 
-The `WaveDiff` pipeline features various packages which can be used to train parametric and DataDriven PSF models, perform metrics evaluation of the trained PSF model, and generate plots for the various metrics.  To configure `WaveDiff` for a particular run or a set of runs, the user can simply specify the processing step(s) by setting the values of the associated `{processing_type}_conf` variables in the master `configs.yaml` file:
+The `WaveDiff` pipeline features three main packages which are used sequentially to train PSF models, perform metrics evaluations, and generate plots for the various metrics.  There is, however, a fourth package which is used to simulate stellar PSFs which is then provided as as input data in the training procedure. To configure `WaveDiff` for a particular run or a set of runs, the user specifies the processing step(s) by setting the values of the associated configuration variables `{pipeline_task}_conf` in the master `configs.yaml` file:
 
 ```
 ---
@@ -52,7 +52,9 @@ The `WaveDiff` pipeline features various packages which can be used to train par
   plotting_conf: config/plotting_config.yaml
   
 ```
-and providing the corresponding configuration files.  Each configuration file contains the only those parameters required for the processing step. While the input configuration files into `WaveDiff` are constructed using `YAML` (Yet Another Markup Language), for logging we use the `ini` file syntax.   We show the complete `config` directory tree below
+and providing the corresponding configuration files.  Each configuration file contains only those parameters required for the specific pipeline task. 
+
+The input configuration files into `WaveDiff` are constructed using `YAML` (Yet Another Markup Language), while for logging we use the `ini` file syntax.   The complete `config` directory tree is shown below
 
 ```
 config
@@ -63,7 +65,7 @@ config
 └── training_config.yaml
 ```
 
-As `WaveDiff` is currently undergoing a refactoring in UI, only the training part of the pipeline is functional.  Therefore, the code will only activate the `training` part of the pipeline. 
+As `WaveDiff` is currently undergoing a refactoring, only the training part of the pipeline is functional.  Therefore, the code will only activate the `training` part of the pipeline. 
 
 ## Training Configuration
 
