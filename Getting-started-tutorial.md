@@ -43,7 +43,16 @@ Next, we describe to some detail the configuration file structures and content.
 
 # Configuration
 
-The input configuration files into `WaveDiff` are constructed using `YAML` (Yet Another Markup Language).  There is the option to provide a single configuration file with all the parameter settings, but this could lead to a very lengthy file.  The other option is to provide a set of configuration files for the each component of the `WaveDiff` pipeline, i.e. training, metrics evaluation, and plotting.  In our implementation, we have a directory named `config` which stores the various sets of configuration files
+The `WaveDiff` pipeline features various packages which can be used to train parametric and DataDriven PSF models, perform metrics evaluation of the trained PSF model, and generate plots for the various metrics.  To configure `WaveDiff` for a particular run or a set of runs, the user can simply specify the processing step(s) by setting the values of the associated `{processing_type}_conf` variables in the master `configs.yaml` file:
+
+```
+---
+  training_conf: config/training_config.yaml
+  metrics_conf: config/metrics_config.yaml
+  plotting_conf: config/plotting_config.yaml
+  
+```
+and providing the corresponding configuration files.  Each configuration file contains the only those parameters required for the processing step. While the input configuration files into `WaveDiff` are constructed using `YAML` (Yet Another Markup Language), for logging we use the `ini` file syntax.   We show the complete `config` directory tree below
 
 ```
 config
@@ -54,11 +63,8 @@ config
 └── training_config.yaml
 ```
 
-For example, the training part of the pipeline can contain all of the associated training parameters in a configuration file called `training_config.yaml`.  
-The exception is that for logging we use `ini` file syntax. There is the option to provide as an input a master file `configs.yaml` which lists the subcomponent configuration files. 
+As `WaveDiff` is currently undergoing a refactoring in UI, only the training part of the pipeline is functional.  Therefore, the code will only activate the `training` part of the pipeline. 
 
-```
----
-  training_conf: config/training_config.yaml
+## Training Configuration
 
-```
+We now review the parameter arguments in the `training_config.yaml`.  
