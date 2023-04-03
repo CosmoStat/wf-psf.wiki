@@ -66,7 +66,7 @@ config
 └── training_config.yaml
 ```
 
-As `WaveDiff` is currently undergoing refactoring, only the training part of the pipeline is functional.  Therefore, the code will only activate the `training` part of the pipeline. 
+As `WaveDiff` is currently undergoing refactoring, only the training part of the pipeline is functional.  Therefore, the code will only launch the `training` pipeline task. 
 
 ## Training Configuration
 
