@@ -94,4 +94,4 @@ Similarly, you can modify the training hyperparameters associated to the key `tr
 
 For the training and test data, we already have datasets you can use located in the `data/coherent_euclid_dataset` directory.  In the near future, we will update the tutorial with instructions for generating new training and test datasets.  
 
-Okay, that wraps up the this tutorial. If you have any questions or feedback, please don't hesitate to open an [Github issue](https://github.com/CosmoStat/wf-psf/issues).
+Okay, that wraps up this tutorial. If you have any questions or feedback, please don't hesitate to open an [Github issue](https://github.com/CosmoStat/wf-psf/issues).
