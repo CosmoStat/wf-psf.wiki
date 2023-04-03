@@ -88,7 +88,7 @@ training:
      .
 ```
 
-As a user, you should not modify the names of the keys.  You can modify the value entries.  For example, if you want to training a particular PSF model you can update the training: model_params : model_name with the name of the desired model.  The models options are listed in the comment just above as with most of the other keys.  Note, however, for now (due to refactoring) only the `poly` model is implemented. 
+As a user, you should not modify the names of the keys.  You can modify the value entries.  For example, if you want to train a particular PSF model you can update the training: model_params : model_name with the name of the desired model.  The models options are listed in the comment just above as with most of the other keys.  Note, however, for now (due to refactoring) only the `poly` model is implemented. 
 
 Similarly, you can modify the training hyperparameters associated to the key `training_hparams`.  To avoid confusing your future self, try to be consistent when changing variables, as all parameters in the file will be recorded in the run log.  For example, if you increase or decrease the number of cycles of training (`total_cycles`) you should adjust all of the associated training hyper parameter variables with lists which are the size specified by `total_cycles` like `learning_rate_params`, etc.
 
