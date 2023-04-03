@@ -43,7 +43,8 @@ Next, we describe to some detail the configuration file structures and content.
 
 # Configuration
 
-The `WaveDiff` pipeline features three main packages which are used sequentially to train PSF models, perform metrics evaluations, and generate plots for the various metrics.  There is, however, a fourth package which is used to simulate stellar PSFs which is then provided as as input data in the training procedure. To configure `WaveDiff` for a particular run or a set of runs, the user specifies the processing step(s) by setting the values of the associated configuration variables `{pipeline_task}_conf` in the master `configs.yaml` file:
+The `WaveDiff` pipeline features four main packages for four pipeline tasks: `training`, `metrics`, `plotting`, and `simPSF`.  
+The `training` pipeline task is for training PSF models.  The `metrics` pipeline task performs metrics evaluations of the trained PSF models.  And, the `plotting` pipeline task is a utility feature for generating plots for the various metrics.  The fourth pipeline task `simPSF` is used to simulate stellar PSFs to used as training and test data for the training procedure. To configure `WaveDiff` for a particular run or a set of runs, the user specifies the processing step(s) by setting the values of the associated configuration variables `{pipeline_task}_conf` in the master `configs.yaml` file:
 
 ```
 ---
@@ -65,8 +66,27 @@ config
 └── training_config.yaml
 ```
 
-As `WaveDiff` is currently undergoing a refactoring, only the training part of the pipeline is functional.  Therefore, the code will only activate the `training` part of the pipeline. 
+As `WaveDiff` is currently undergoing refactoring, only the training part of the pipeline is functional.  Therefore, the code will only activate the `training` part of the pipeline. 
 
 ## Training Configuration
 
-We now review the parameter arguments in the `training_config.yaml`.  
+The specifications for training are set in the configuration file `training_config.yaml`.  An example template is already provided in the `config` folder ([click to view](https://github.com/CosmoStat/wf-psf/blob/Refactor-psf-models/config/training_config.yaml)).  The contents of the yaml file are read-in as a nested dictionary with key:value pairs. The first line contains the phrase `training:`, which is the `key` and the value is another dictionary containing another set of keys: `model_params`, `training_hparams`, and `data`. We write below a short-hand example of this:
+
+```
+training:
+  model_params:
+     .
+     .
+     .
+  training_hparams:
+     .
+     .
+     .
+  data:
+     .
+     .
+     .
+```
+
+As a user, you should not modify the names of the keys.  You can modify the value entries.  For example, if you want to training a particular PSF model you can update the training: model_params : model_name with the name of the desired model.  The models options are listed in the comment just above as with most of the other keys.  Note, however, for now (due to refactoring) only the `poly` model is implemented. 
+Similarly, you can modify the training hyperparameters associated to the key `training_hparams`.  To avoid confusing your future self, try to be consistent when changing variables, as all parameters in the file will be recorded in the run log.  For example, if you increase or decrease the number of cycles of training (`total_cycles`) you should adjust all of the associated variables 
