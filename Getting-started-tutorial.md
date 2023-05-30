@@ -177,4 +177,4 @@ metrics:
 
 ```
 
-Okay, that wraps up this tutorial. If you have any questions or feedback, please don't hesitate to open a [Github issue](https://github.com/CosmoStat/wf-psf/issues).
+Okay, that wraps up this tutorial.  Now you can run `WaveDiff` to train your PSF model and evaluate the metrics. If you have any questions or feedback, please don't hesitate to open a [Github issue](https://github.com/CosmoStat/wf-psf/issues).
