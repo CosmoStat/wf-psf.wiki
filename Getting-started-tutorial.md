@@ -177,7 +177,4 @@ metrics:
 
 ```
 
-# Running wf-psf Configurations
-
-
 Okay, that wraps up this tutorial. If you have any questions or feedback, please don't hesitate to open a [Github issue](https://github.com/CosmoStat/wf-psf/issues).
