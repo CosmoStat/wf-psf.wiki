@@ -109,7 +109,7 @@ data:
 ```
 ## Training Configuration
 
-The specifications for training are set in the configuration file `training_config.yaml`.  An example template is already provided in the `config` folder ([click to view](https://github.com/CosmoStat/wf-psf/blob/Refactor-psf-models/config/training_config.yaml)).  The contents of the yaml file are read-in as a nested dictionary with key:value pairs. The first line contains the phrase `training:`, which is the `key` and the value is another dictionary containing another set of keys: `model_params`, `training_hparams`, and `data`. We write below a short-hand example of this:
+The specifications for training are set in the configuration file `training_config.yaml`.  An example template is already provided in the `config` folder ([click to view](https://github.com/CosmoStat/wf-psf/blob/dummy_main/config/training_config.yaml)).  The contents of the yaml file are read-in as a nested dictionary with key:value pairs. The first line contains the phrase `training:`, which is the `key` and the value is another dictionary containing another set of keys: `model_params`, `training_hparams`, and `data`. We write below a short-hand example of this:
 
 ```
 training:
