@@ -48,6 +48,7 @@ The `training` pipeline task is for training PSF models.  The `metrics` pipeline
 
 ```
 ---
+  data_conf: data_config.yaml
   training_conf: training_config.yaml
   metrics_conf: metrics_config.yaml
   plotting_conf: plotting_config.yaml
@@ -161,5 +162,8 @@ metrics:
       .
 
 ```
+
+# Running wf-psf Configurations
+
 
 Okay, that wraps up this tutorial. If you have any questions or feedback, please don't hesitate to open a [Github issue](https://github.com/CosmoStat/wf-psf/issues).
