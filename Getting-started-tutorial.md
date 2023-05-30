@@ -44,7 +44,9 @@ Next, we describe to some detail the configuration file structures and content.
 # Configuration
 
 The `WaveDiff` pipeline features four main packages for four pipeline tasks: `training`, `metrics`, `plotting`, and `simPSF`.  
-The `training` pipeline task is for training PSF models.  The `metrics` pipeline task performs metrics evaluations of the trained PSF models.  And, the `plotting` pipeline task is a utility feature for generating plots for the various metrics.  The fourth pipeline task `simPSF` is used to simulate stellar PSFs to used as training and test data for the training procedure. To configure `WaveDiff` for a particular run or a set of runs, the user specifies the processing step(s) by setting the values of the associated configuration variables `{pipeline_task}_conf` in the master `configs.yaml` file:
+The `training` pipeline task is for training PSF models.  The `metrics` pipeline task performs metrics evaluations of the trained PSF models.  And, the `plotting` pipeline task is a utility feature for generating plots for the various metrics.  The fourth pipeline task `simPSF` is used to simulate stellar PSFs to used as training and test data for the training procedure. 
+
+To configure `WaveDiff` for a specific pipetask run or a set of pipe tasks, the user specifies the processing step(s) by setting the values of the associated configuration variables `{pipeline_task}_conf` in the master `configs.yaml` file:
 
 ```
 ---
@@ -68,7 +70,19 @@ config/
 └── training_config.yaml
 ```
 
-As `WaveDiff` is currently undergoing refactoring, only the training part of the pipeline is functional.  Therefore, the code will only launch the `training` pipeline task. 
+IMPORTANT NOTE: As `WaveDiff` is currently undergoing refactoring, only the training and metrics evaluation pipetasks of the pipeline are functional.  
+
+To run `WaveDiff` in `train-only mode`, you can simply provide the `configs.yaml`
+
+```
+---
+  data_conf: data_config.yaml
+  training_conf: training_config.yaml
+  metrics_conf: Null
+  
+```
+
+Or, leave `metrics_conf: ` empty.  Similarly, to run `WaveDiff` in `metrics-only mode`, you can set the `training_conf: Null` or empty  in `configs.yaml`.
 
 ## Data Configuration
 
