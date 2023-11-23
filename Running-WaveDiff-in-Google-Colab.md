@@ -4,4 +4,3 @@ In this wiki, we provide you with references for how to set up your Google Colab
 
 After completing the steps in the article, you should be ready to run `WaveDiff` in Google Colab. 
 
-Next, you can look and repeat the steps shown in our example [Google Colab notebook](https://github.com/CosmoStat/wf-psf/blob/dummy_main/WaveDiffRunExercise.ipynb) for running `WaveDiff`.
